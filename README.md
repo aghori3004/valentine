@@ -11,4 +11,4 @@ A simple, romantic website to ask a very special question.
 
 ## 🚀 How to View
 
-[Insert your GitHub Pages link here after hosting]
+https://aghori3004.github.io/valentine/
