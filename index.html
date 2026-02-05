@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 A Special Question 💕</title>
+    <meta name="description" content="A special Valentine's message just for you">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Screen 1: The Question Intro -->
+    <div id="screen1" class="screen active">
+        <div class="content-card">
+            <div class="hearts-decoration">💕</div>
+            <h1 class="title">Hi bachha,</h1>
+            <p class="subtitle">I have a question for you...</p>
+            <button id="continueBtn" class="btn btn-primary">
+                <span>Continue</span>
+                <span class="btn-arrow">→</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Screen 2: The Big Question -->
+    <div id="screen2" class="screen">
+        <div class="content-card">
+            <div class="hearts-decoration">💗</div>
+            <h1 class="title">Will you be my<br>post-valentine?</h1>
+            <div class="button-container">
+                <button id="yesBtn" class="btn btn-yes">Yes! 💖</button>
+                <button id="noBtn" class="btn btn-no">No</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 3: Celebration -->
+    <div id="screen3" class="screen">
+        <div class="content-card celebration">
+            <div class="celebration-emoji">🎉💕🎉</div>
+            <h1 class="title celebration-title">Yayy!</h1>
+            <p class="celebration-text">You are stuck with me now!</p>
+            <div class="hearts-float">
+                <span>💕</span><span>💗</span><span>💖</span><span>💕</span><span>💗</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

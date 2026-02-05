@@ -1,0 +1,384 @@
+/* ===== CSS Variables & Base Styles ===== */
+:root {
+    --color-primary: #e91e63;
+    --color-primary-light: #f48fb1;
+    --color-primary-dark: #c2185b;
+    --color-yes: #4caf50;
+    --color-yes-hover: #388e3c;
+    --color-no: #9e9e9e;
+    --color-text: #4a4a4a;
+    --color-text-light: #757575;
+    --color-white: #ffffff;
+    --font-display: 'Outfit', sans-serif;
+    --font-body: 'Poppins', sans-serif;
+    --shadow-soft: 0 10px 40px rgba(233, 30, 99, 0.15);
+    --shadow-button: 0 4px 15px rgba(233, 30, 99, 0.3);
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    min-height: 100vh;
+    background-image: url('background.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Subtle overlay for better text readability */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.85) 0%,
+            rgba(255, 240, 245, 0.8) 50%,
+            rgba(255, 255, 255, 0.85) 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ===== Screen Styles ===== */
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-smooth);
+    z-index: 1;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ===== Content Card ===== */
+.content-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 50px 60px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    max-width: 90%;
+    animation: float 3s ease-in-out infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+.content-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle,
+            rgba(233, 30, 99, 0.03) 0%,
+            transparent 70%);
+    pointer-events: none;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* ===== Typography ===== */
+.hearts-decoration {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 15px;
+    line-height: 1.2;
+    text-shadow: 2px 2px 4px rgba(233, 30, 99, 0.1);
+}
+
+.subtitle {
+    font-size: 1.4rem;
+    color: var(--color-text-light);
+    margin-bottom: 35px;
+    font-weight: 300;
+}
+
+/* ===== Buttons ===== */
+.btn {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.3),
+            transparent);
+    transition: left 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    color: var(--color-white);
+    box-shadow: var(--shadow-button);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 auto;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(233, 30, 99, 0.4);
+}
+
+.btn-arrow {
+    transition: transform 0.3s;
+}
+
+.btn-primary:hover .btn-arrow {
+    transform: translateX(5px);
+}
+
+/* ===== Question Buttons ===== */
+.button-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+    min-height: 60px;
+    position: relative;
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+    color: var(--color-white);
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+    z-index: 10;
+}
+
+.btn-yes:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(76, 175, 80, 0.5);
+}
+
+.btn-no {
+    background: linear-gradient(135deg, #bdbdbd 0%, #9e9e9e 100%);
+    color: var(--color-white);
+    transition: all 0.15s ease-out;
+    z-index: 5;
+}
+
+.btn-no:hover {
+    cursor: not-allowed;
+}
+
+/* ===== Celebration Screen ===== */
+.celebration {
+    animation: celebrateFloat 2s ease-in-out infinite;
+}
+
+@keyframes celebrateFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-15px) scale(1.02);
+    }
+}
+
+.celebration-emoji {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    animation: bounce 0.6s ease-in-out infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.celebration-title {
+    font-size: 4.5rem;
+    background: linear-gradient(135deg, var(--color-primary), #ff6b9d, var(--color-primary-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
+.celebration-text {
+    font-size: 1.8rem;
+    color: var(--color-text);
+    margin-top: 15px;
+    font-weight: 400;
+}
+
+.hearts-float {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.hearts-float span {
+    font-size: 2rem;
+    animation: floatHeart 2s ease-in-out infinite;
+}
+
+.hearts-float span:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.hearts-float span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.hearts-float span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.hearts-float span:nth-child(4) {
+    animation-delay: 0.6s;
+}
+
+.hearts-float span:nth-child(5) {
+    animation-delay: 0.8s;
+}
+
+@keyframes floatHeart {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateY(-10px) rotate(-5deg);
+    }
+
+    75% {
+        transform: translateY(-5px) rotate(5deg);
+    }
+}
+
+/* ===== Confetti Canvas ===== */
+#confettiCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 100;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 600px) {
+    .content-card {
+        padding: 35px 30px;
+        border-radius: 25px;
+    }
+
+    .title {
+        font-size: 2.5rem;
+    }
+
+    .subtitle {
+        font-size: 1.1rem;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+
+    .celebration-title {
+        font-size: 3rem;
+    }
+
+    .celebration-text {
+        font-size: 1.3rem;
+    }
+}
